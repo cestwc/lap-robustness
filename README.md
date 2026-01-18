@@ -1,4 +1,4 @@
-# Robustness & Sensitivity Analysis Package (`dynamic.norm`)
+# lap_robustness
 
 This Python package provides tools for analyzing the stability of the Linear Assignment Problem (LAP) under cost matrix perturbations. It calculates exact robustness radii ($\ell_\infty, \ell_2, \ell_1$) and element-wise sensitivity intervals.
 
@@ -16,10 +16,16 @@ This Python package provides tools for analyzing the stability of the Linear Ass
 
 ## 🚀 How to Use
 
+### Installation
+You can install the package directly from GitHub:
+```bash
+pip install git+https://github.com/cestwc/lap-robustness.git
+```
+
 ### Importing the Package
 ```python
 import numpy as np
-from dynamic.norm import (
+from lap_robustness import (
     solve_lap, 
     compute_epsilon_inf, 
     compute_epsilon_l2, 
