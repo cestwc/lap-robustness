@@ -124,64 +124,74 @@ We evaluated 6 test cases ranging from random matrices to specific structured ex
 
 For each case, we provide the Upper Bound matrix $U$. The Lower Bound is symmetric ($L = -U$). These bounds indicate that if **any single element** $C_{ij}$ is perturbed by an amount $\delta \in [-U_{ij}, U_{ij}]$, the optimal assignment is guaranteed to remain optimal. (Assuming other elements are fixed, or satisfying the simultaneous condition).
 
+
 ### Case 5: User Example ($3 \times 3$)
 **Matrix**:
-$$ \begin{bmatrix} 91 & 33 & 15 \\ 5 & 86 & 92 \\ 85 & 9 & 42 \end{bmatrix} $$
+```text
+[[ 91, 33, 15],
+ [  5, 86, 92],
+ [ 85,  9, 42]]
+```
 **Perturbation Upper Bounds ($\pm U_{ij}$)**:
-$$ \begin{bmatrix} 
-27.17 & \mathbf{8.5} & \mathbf{8.5} \\
-26.17 & 26.17 & 27.17 \\
-26.17 & \mathbf{8.5} & \mathbf{8.5} 
-\end{bmatrix} $$
+```text
+[[27.17,  8.50,  8.50],
+ [26.17, 26.17, 27.17],
+ [26.17,  8.50,  8.50]]
+```
 *   **Interpretation**: The most sensitive links (bound 8.5) are $(0,1), (0,2), (2,1), (2,2)$. The solution is highly robust.
 
 ### Case 6: Hung Example ($4 \times 4$)
 **Matrix**:
-$$ \begin{bmatrix} 2 & 3 & 1 & 1 \\ 5 & 8 & 3 & 2 \\ 4 & 9 & 5 & 1 \\ 8 & 7 & 8 & 4 \end{bmatrix} $$
+```text
+[[2, 3, 1, 1],
+ [5, 8, 3, 2],
+ [4, 9, 5, 1],
+ [8, 7, 8, 4]]
+```
 **Perturbation Upper Bounds ($\pm U_{ij}$)**:
-$$ \begin{bmatrix} 
-\mathbf{0.125} & \mathbf{0.125} & \mathbf{0.125} & 0.25 \\
-\mathbf{0.125} & 0.5 & \mathbf{0.125} & \mathbf{0.125} \\
-\mathbf{0.125} & 0.625 & 0.375 & \mathbf{0.125} \\
-0.25 & \mathbf{0.125} & 0.5 & \mathbf{0.125} 
-\end{bmatrix} $$
+```text
+[[0.125, 0.125, 0.125, 0.250],
+ [0.125, 0.500, 0.125, 0.125],
+ [0.125, 0.625, 0.375, 0.125],
+ [0.250, 0.125, 0.500, 0.125]]
+```
 *   **Interpretation**: The matrix is filled with critical values (0.125). Almost any element perturbation of magnitude $>0.125$ risks breaking optimality.
 
 ### Case 4: Diagonal Dominant ($4 \times 4$)
 **Perturbation Upper Bounds ($\pm U_{ij}$)**:
-$$ \begin{bmatrix} 
-2.5 & 2.5 & 2.5 & 2.5 \\
-2.5 & 2.5 & 2.5 & 2.5 \\
-2.5 & 2.5 & 2.5 & 2.5 \\
-2.5 & 2.5 & 2.5 & 2.5 
-\end{bmatrix} $$
+```text
+[[2.5, 2.5, 2.5, 2.5],
+ [2.5, 2.5, 2.5, 2.5],
+ [2.5, 2.5, 2.5, 2.5],
+ [2.5, 2.5, 2.5, 2.5]]
+```
 
 ### Case 1: Random Integers ($4 \times 4$)
 **Perturbation Upper Bounds ($\pm U_{ij}$)**:
-$$ \begin{bmatrix} 
-0.5 & 1.75 & 0.5 & 0.625 \\
-0.75 & 0.625 & 1.125 & 0.625 \\
-1.5 & 0.625 & \mathbf{0.125} & \mathbf{0.125} \\
-0.5 & 1.875 & \mathbf{0.125} & \mathbf{0.125} 
-\end{bmatrix} $$
+```text
+[[0.500, 1.750, 0.500, 0.625],
+ [0.750, 0.625, 1.125, 0.625],
+ [1.500, 0.625, 0.125, 0.125],
+ [0.500, 1.875, 0.125, 0.125]]
+```
 
 ### Case 2: Random Floats ($4 \times 4$)
 **Perturbation Upper Bounds ($\pm U_{ij}$)**:
-$$ \begin{bmatrix} 
-0.052 & 0.056 & 0.052 & 0.672 \\
-0.230 & 0.056 & 0.250 & 0.056 \\
-0.052 & 0.095 & 0.052 & 0.808 \\
-0.056 & 0.395 & 0.342 & 0.056 
-\end{bmatrix} $$
+```text
+[[0.052, 0.056, 0.052, 0.672],
+ [0.230, 0.056, 0.250, 0.056],
+ [0.052, 0.095, 0.052, 0.808],
+ [0.056, 0.395, 0.342, 0.056]]
+```
 
 ### Case 3: Degenerate
 **Perturbation Upper Bounds**: A mix of $0.0$ (for critical ties) and $2.5$ (for non-critical elements).
-$$ \begin{bmatrix} 
-0.0 & 0.0 & 2.5 & 2.5 \\
-0.0 & 0.0 & 2.5 & 2.5 \\
-2.5 & 2.5 & 0.0 & 0.0 \\
-2.5 & 2.5 & 0.0 & 0.0 
-\end{bmatrix} $$
+```text
+[[0.0, 0.0, 2.5, 2.5],
+ [0.0, 0.0, 2.5, 2.5],
+ [2.5, 2.5, 0.0, 0.0],
+ [2.5, 2.5, 0.0, 0.0]]
+```
 *   **Interpretation**: Elements with bound $0.0$ are part of multiple optimal solutions. Any perturbation there breaks the tie.
 
 ## 4. Verification Check
