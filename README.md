@@ -210,5 +210,23 @@ We performed an empirical verification using 1000 Monte Carlo trials for each ca
 1.  **Hierarchy of Norms**: Typically $\epsilon_\infty^\star < \epsilon_2^\star < \epsilon_1^\star$. For simple swaps, $\epsilon_1 = 2\epsilon_2 = 4\epsilon_\infty$.
 2.  **Sensitivity Method**: Provides a safe, conservative lower bound on the exact radius. Its primary value is the **element-wise** breakdown, showing which costs are critical (tight bounds) and which are irrelevant (loose bounds).
 3.  **Use Case**:
-    *   Use **$\ell_\infty$ Radius** when you need the exact theoretical limit for uniform noise.
     *   Use **Sensitivity Analysis** when you potentially need to adjust specific costs or want to know "how safe" a specific link is.
+
+## 6. References
+
+The element-wise sensitivity analysis method is based on:
+
+> Michael, E., Wood, T. A., Manzie, C., & Shames, I. (2020). Global Sensitivity Analysis for the Linear Assignment Problem. *2020 American Control Conference (ACC)*, 3387-3392.
+
+```bibtex
+@INPROCEEDINGS{michael2020global,
+  author={Michael, Elad and Wood, Tony A. and Manzie, Chris and Shames, Iman},
+  booktitle={2020 American Control Conference (ACC)}, 
+  title={Global Sensitivity Analysis for the Linear Assignment Problem}, 
+  year={2020},
+  volume={},
+  number={},
+  pages={3387-3392},
+  keywords={Perturbation methods;Robustness;Task analysis;Bipartite graph;Sensitivity analysis;Uncertainty},
+  doi={10.23919/ACC45564.2020.9147216}}
+```
